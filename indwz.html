@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="AutoHub Marketplace — Premium automotive accessories, riding gear, vehicle care and performance upgrades."/>
+<title>AutoHub Marketplace — Premium Automotive Store</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+<link rel="stylesheet" href="style.css"/>
+
+</head>
+<body>
+
+<!-- ══ PAGE LOADER ══════════════════════════════════════ -->
+<div id="page-loader">
+  <div class="loader-brand">AUTO<span class="loader-dot"></span>HUB</div>
+  <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- ══ ANNOUNCE BAR ═════════════════════════════════════ -->
+<div id="announce-bar" class="announce-bar">
+  <span>🚀 Free shipping on orders above ₹2,000 &nbsp;|&nbsp; Use code <a href="#">AUTOHUB10</a> for 10% off your first order</span>
+  <button class="announce-close" title="Close">✕</button>
+</div>
+
+<!-- ══ NAVBAR ════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">AUTO<span class="nav-brand-dot"></span>HUB</a>
+    <div class="nav-search-wrap">
+      <select title="Category">
+        <option value="">All</option>
+        <option value="car">Car</option>
+        <option value="bike">Bike</option>
+        <option value="gear">Gear</option>
+        <option value="care">Care</option>
+      </select>
+      <input id="nav-search-input" type="text" placeholder="Search products, brands, categories…"/>
+      <button id="nav-search-btn" class="nav-search-btn"><i class="bi bi-search"></i></button>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle-btn" title="Toggle theme">🌙</button>
+      <button id="wish-btn" class="nav-icon-btn" title="Wishlist">
+        <i class="bi bi-heart"></i>
+        <span class="nav-badge wish-badge" style="display:none">0</span>
+      </button>
+      <button id="cart-btn" class="nav-icon-btn" title="Cart">
+        <i class="bi bi-bag"></i>
+        <span class="nav-badge cart-badge" style="display:none">0</span>
+      </button>
+      <button class="nav-cta" onclick="openCheckout()"><i class="bi bi-bag-check"></i> Checkout</button>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Category strip -->
+<div class="nav-cats">
+  <div class="nav-cats-inner">
+    <div class="nav-cat-item active" data-cat="all"><i class="bi bi-grid-fill"></i> All Products</div>
+    <div class="nav-cat-item" data-cat="car"><i class="bi bi-car-front"></i> Car Accessories</div>
+    <div class="nav-cat-item" data-cat="bike"><i class="bi bi-bicycle"></i> Bike Accessories</div>
+    <div class="nav-cat-item" data-cat="gear"><i class="bi bi-shield-check"></i> Riding Gear</div>
+    <div class="nav-cat-item" data-cat="care"><i class="bi bi-wrench-adjustable"></i> Vehicle Care</div>
+    <div class="nav-cat-item" data-cat="electronics"><i class="bi bi-cpu"></i> Electronics</div>
+    <div class="nav-cat-item" data-cat="travel"><i class="bi bi-compass"></i> Travel Essentials</div>
+    <div class="nav-cat-item" data-cat="performance"><i class="bi bi-lightning-charge"></i> Performance</div>
+  </div>
+</div>
+
+<!-- Mobile nav -->
+<div class="mobile-nav">
+  <button class="mobile-nav-close">✕</button>
+  <a href="#"><i class="bi bi-house"></i> Home</a>
+  <a href="#categories"><i class="bi bi-grid"></i> Categories</a>
+  <a href="#featured"><i class="bi bi-star"></i> Featured</a>
+  <a href="#catalog"><i class="bi bi-bag"></i> All Products</a>
+  <a href="#deals"><i class="bi bi-tag"></i> Deals</a>
+  <a href="#seller"><i class="bi bi-shop"></i> Sell on AutoHub</a>
+  <a href="#contact"><i class="bi bi-envelope"></i> Contact</a>
+  <div style="padding-top:1rem;display:flex;gap:.75rem">
+    <button id="mobile-cart-btn" class="nav-icon-btn" style="flex:1;width:auto;border-radius:var(--r-md)">
+      <i class="bi bi-bag"></i> Cart
+      <span class="nav-badge cart-badge" style="display:none">0</span>
+    </button>
+    <button class="theme-toggle-btn" style="flex-shrink:0">🌙</button>
+  </div>
+</div>
+<div class="nav-overlay"></div>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><i class="bi bi-award-fill"></i>&nbsp; India's #1 Automotive Marketplace</div>
+      <h1 class="hero-title">
+        Gear Up
+        <span>Drive Bold</span>
+      </h1>
+      <p class="hero-subtitle">Premium accessories, riding gear, and performance upgrades for every car and bike. Trusted by 120,000+ automotive enthusiasts across India.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="scrollToCatalog()"><i class="bi bi-bag-fill"></i> Shop Now</button>
+        <button class="btn-hero-ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><i class="bi bi-grid-3x3-gap"></i> Browse Categories</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong data-target="28" data-suf="K+">0</strong><span>Products</span></div>
+        <div class="hero-stat"><strong data-target="120" data-suf="K+">0</strong><span>Customers</span></div>
+        <div class="hero-stat"><strong data-target="500" data-suf="+">0</strong><span>Brands</span></div>
+        <div class="hero-stat"><strong data-target="4.8" data-suf="★">0</strong><span>Avg Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-prod-card" data-id="11">
+        <div class="hero-prod-thumb">🪖</div>
+        <div class="hero-prod-info">
+          <div class="hero-prod-name">Full-Face Helmet DOT/ECE</div>
+          <div class="hero-prod-price">₹7,999</div>
+          <div class="hero-prod-rating">★★★★★ 4.9 · 445 reviews</div>
+        </div>
+        <span class="hero-prod-badge">HOT 🔥</span>
+      </div>
+      <div class="hero-prod-card" data-id="2">
+        <div class="hero-prod-thumb">📷</div>
+        <div class="hero-prod-info">
+          <div class="hero-prod-name">4K Dashcam Night Vision</div>
+          <div class="hero-prod-price">₹6,999</div>
+          <div class="hero-prod-rating">★★★★★ 4.9 · 189 reviews</div>
+        </div>
+        <span class="hero-prod-badge">NEW ✨</span>
+      </div>
+      <div class="hero-prod-card" data-id="22">
+        <div class="hero-prod-thumb">💡</div>
+        <div class="hero-prod-info">
+          <div class="hero-prod-name">LED Headlight 8000lm</div>
+          <div class="hero-prod-price">₹2,799</div>
+          <div class="hero-prod-rating">★★★★★ 4.7 · 678 reviews</div>
+        </div>
+        <span class="hero-prod-badge">−30%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST STRIP ════════════════════════════════════════ -->
+<div style="background:var(--surface);border-bottom:1px solid var(--border)">
+  <div style="max-width:1400px;margin:0 auto;padding:.875rem clamp(1rem,3vw,2rem);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;">
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;color:var(--ink2)"><i class="bi bi-truck" style="color:var(--blue)"></i> Free Shipping ₹2,000+</div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;color:var(--ink2)"><i class="bi bi-arrow-return-left" style="color:var(--blue)"></i> 30-Day Easy Returns</div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;color:var(--ink2)"><i class="bi bi-shield-check" style="color:var(--blue)"></i> 100% Authentic Products</div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;color:var(--ink2)"><i class="bi bi-headset" style="color:var(--blue)"></i> 24/7 Customer Support</div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;color:var(--ink2)"><i class="bi bi-lock" style="color:var(--blue)"></i> Secure Checkout</div>
+  </div>
+</div>
+
+<!-- ══ CATEGORIES ═════════════════════════════════════════ -->
+<section id="categories" style="background:var(--surface2)">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="label-tag reveal"><i class="bi bi-grid-fill"></i> Shop by Category</div>
+        <h2 class="h-section reveal">Everything your vehicle needs</h2>
+        <p class="reveal">Curated categories for every type of rider and driver</p>
+      </div>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card reveal" data-cat="car"><div class="cat-icon">🚗</div><div class="cat-name">Car Accessories</div><div class="cat-count">1,240+ products</div></div>
+      <div class="cat-card reveal reveal-d1" data-cat="bike"><div class="cat-icon">🏍️</div><div class="cat-name">Bike Accessories</div><div class="cat-count">860+ products</div></div>
+      <div class="cat-card reveal reveal-d2" data-cat="gear"><div class="cat-icon">🪖</div><div class="cat-name">Riding Gear</div><div class="cat-count">620+ products</div></div>
+      <div class="cat-card reveal reveal-d3" data-cat="care"><div class="cat-icon">🔧</div><div class="cat-name">Vehicle Care</div><div class="cat-count">980+ products</div></div>
+      <div class="cat-card reveal reveal-d4" data-cat="electronics"><div class="cat-icon">📡</div><div class="cat-name">Electronics</div><div class="cat-count">540+ products</div></div>
+      <div class="cat-card reveal reveal-d5" data-cat="travel"><div class="cat-icon">🧳</div><div class="cat-name">Travel Essentials</div><div class="cat-count">420+ products</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURED PRODUCTS ══════════════════════════════════ -->
+<section id="featured">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="label-tag reveal"><i class="bi bi-star-fill"></i> Featured</div>
+        <h2 class="h-section reveal">Best sellers this week</h2>
+        <p class="reveal">Hand-picked by our automotive experts</p>
+      </div>
+      <button class="btn-link reveal" onclick="scrollToCatalog()">View All <i class="bi bi-arrow-right"></i></button>
+    </div>
+    <div id="featured-grid" class="prod-grid">
+      <div class="loading-spin" style="grid-column:1/-1"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BANNER STRIP ═══════════════════════════════════════ -->
+<div style="background:linear-gradient(135deg,var(--blue) 0%,#1e3a8a 100%);padding:clamp(2rem,5vw,3.5rem) clamp(1rem,3vw,2rem)">
+  <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;text-align:center">
+    <div style="color:#fff;padding:1.5rem;background:rgba(255,255,255,.08);border-radius:var(--r-xl);border:1px solid rgba(255,255,255,.15)">
+      <div style="font-size:2rem;margin-bottom:.5rem">🏆</div>
+      <div style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:.03em;margin-bottom:.35rem">Premium Quality</div>
+      <div style="font-size:.85rem;opacity:.7;line-height:1.5">Every product vetted for quality, safety, and performance standards</div>
+    </div>
+    <div style="color:#fff;padding:1.5rem;background:rgba(255,255,255,.08);border-radius:var(--r-xl);border:1px solid rgba(255,255,255,.15)">
+      <div style="font-size:2rem;margin-bottom:.5rem">⚡</div>
+      <div style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:.03em;margin-bottom:.35rem">Fast Delivery</div>
+      <div style="font-size:.85rem;opacity:.7;line-height:1.5">Same-day dispatch. Pan-India delivery in 2–5 business days</div>
+    </div>
+    <div style="color:#fff;padding:1.5rem;background:rgba(255,255,255,.08);border-radius:var(--r-xl);border:1px solid rgba(255,255,255,.15)">
+      <div style="font-size:2rem;margin-bottom:.5rem">🔒</div>
+      <div style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:.03em;margin-bottom:.35rem">Secure & Easy</div>
+      <div style="font-size:.85rem;opacity:.7;line-height:1.5">Encrypted checkout, UPI, cards, EMI and COD accepted</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRENDING ════════════════════════════════════════════ -->
+<section id="trending">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="label-tag reveal"><i class="bi bi-graph-up-arrow"></i> Trending Now</div>
+        <h2 class="h-section reveal">Most popular products</h2>
+        <p class="reveal">What automotive enthusiasts are buying right now</p>
+      </div>
+      <div style="display:flex;gap:.5rem">
+        <button id="slider-left" class="slider-btn slider-btn-left"><i class="bi bi-chevron-left"></i></button>
+        <button id="slider-right" class="slider-btn slider-btn-right"><i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="slider-wrap">
+      <div id="trending-slider" class="prod-slider">
+        <div class="loading-spin"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATALOG / ALL PRODUCTS ═════════════════════════════ -->
+<section id="catalog" style="background:var(--surface2);padding:clamp(4rem,8vw,6rem) 0">
+  <div class="catalog-inner">
+    <div class="section-header" style="padding-top:0">
+      <div class="section-header-left">
+        <div class="label-tag reveal"><i class="bi bi-bag-fill"></i> Full Catalog</div>
+        <h2 class="h-section reveal">All Products</h2>
+      </div>
+      <span id="catalog-count" class="text-muted reveal" style="font-size:.875rem"></span>
+    </div>
+    <!-- Toolbar -->
+    <div class="catalog-toolbar">
+      <div class="catalog-search">
+        <input id="catalog-search-input" type="text" placeholder="Search products…"/>
+        <button><i class="bi bi-search"></i></button>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="filter-pill active" data-cat="all"><i class="bi bi-grid"></i> All</button>
+        <button class="filter-pill" data-cat="car"><i class="bi bi-car-front"></i> Car</button>
+        <button class="filter-pill" data-cat="bike"><i class="bi bi-bicycle"></i> Bike</button>
+        <button class="filter-pill" data-cat="gear"><i class="bi bi-shield-check"></i> Gear</button>
+        <button class="filter-pill" data-cat="care"><i class="bi bi-wrench"></i> Care</button>
+        <button class="filter-pill" data-cat="electronics"><i class="bi bi-cpu"></i> Electronics</button>
+        <button class="filter-pill" data-cat="travel"><i class="bi bi-compass"></i> Travel</button>
+        <button class="filter-pill" data-cat="performance"><i class="bi bi-lightning-charge"></i> Performance</button>
+      </div>
+      <select id="sort-select" class="sort-select">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+    <!-- Layout -->
+    <div class="catalog-layout">
+      <!-- Sidebar filters -->
+      <aside class="filter-sidebar">
+        <div class="filter-section">
+          <h4>Price Range</h4>
+          <div class="price-range-wrap">
+            <input id="price-range" type="range" min="0" max="50000" value="50000" step="500"/>
+          </div>
+          <div class="price-labels"><span>₹0</span><span id="price-label">Up to ₹50,000</span></div>
+        </div>
+        <div class="filter-section">
+          <h4>Minimum Rating</h4>
+          <div class="filter-option"><input type="checkbox" data-rating="4.5" id="r45"><label for="r45">4.5★ &amp; above</label></div>
+          <div class="filter-option"><input type="checkbox" data-rating="4.0" id="r40"><label for="r40">4.0★ &amp; above</label></div>
+          <div class="filter-option"><input type="checkbox" data-rating="3.5" id="r35"><label for="r35">3.5★ &amp; above</label></div>
+        </div>
+        <div class="filter-section">
+          <h4>Special Offers</h4>
+          <div class="filter-option"><input type="checkbox" id="f-disc"><label for="f-disc">On Sale</label></div>
+          <div class="filter-option"><input type="checkbox" id="f-new"><label for="f-new">New Arrivals</label></div>
+          <div class="filter-option"><input type="checkbox" id="f-hot"><label for="f-hot">Hot Picks</label></div>
+        </div>
+        <button class="btn-link" style="width:100%;justify-content:center" onclick="resetFilters()"><i class="bi bi-arrow-counterclockwise"></i> Reset Filters</button>
+      </aside>
+      <!-- Products grid -->
+      <div class="catalog-products">
+        <div id="catalog-grid" class="prod-grid">
+          <div class="loading-spin" style="grid-column:1/-1"><div class="spinner"></div></div>
+        </div>
+        <div id="catalog-pagination" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;justify-content:center"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEALS ═══════════════════════════════════════════════ -->
+<section id="deals">
+  <div class="deals-inner">
+    <div class="deals-grid">
+      <div class="deals-left">
+        <div class="label-tag reveal" style="background:rgba(26,86,219,.2);color:#93c5fd;border-color:rgba(26,86,219,.4)"><i class="bi bi-fire"></i> Hot Deals</div>
+        <h2 class="reveal">Flash Sale<br/>Ends In</h2>
+        <div class="countdown reveal">
+          <div class="count-unit"><span class="count-num" id="cd-h">23</span><span class="count-label">Hours</span></div>
+          <div class="count-unit" style="font-family:var(--font-display);font-size:2rem;color:#fff;align-self:flex-start;padding-top:.5rem">:</div>
+          <div class="count-unit"><span class="count-num" id="cd-m">59</span><span class="count-label">Mins</span></div>
+          <div class="count-unit" style="font-family:var(--font-display);font-size:2rem;color:#fff;align-self:flex-start;padding-top:.5rem">:</div>
+          <div class="count-unit"><span class="count-num" id="cd-s">59</span><span class="count-label">Secs</span></div>
+        </div>
+        <p style="color:rgba(255,255,255,.55);font-size:.9rem;max-width:280px;line-height:1.6">Grab these limited-time deals before they're gone. Huge savings on top-rated products.</p>
+        <button class="btn-hero-primary" style="margin-top:1.25rem" onclick="scrollToCatalog()"><i class="bi bi-lightning-charge-fill"></i> See All Deals</button>
+      </div>
+      <div id="deals-grid" class="deals-products">
+        <div class="loading-spin" style="grid-column:1/-1"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ═════════════════════════════════════════════ -->
+<section id="reviews" style="background:var(--surface2)">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="label-tag reveal"><i class="bi bi-chat-quote-fill"></i> Reviews</div>
+        <h2 class="h-section reveal">What our customers say</h2>
+        <p class="reveal">Verified reviews from real automotive enthusiasts</p>
+      </div>
+      <div style="text-align:right;flex-shrink:0" class="reveal">
+        <div style="font-family:var(--font-display);font-size:3.5rem;color:var(--ink);line-height:1">4.8</div>
+        <div style="color:#f59e0b;font-size:1.1rem;margin:-.25rem 0 .25rem">★★★★★</div>
+        <div style="font-size:.8rem;color:var(--muted)">12,400+ reviews</div>
+      </div>
+    </div>
+    <div id="reviews-grid" class="reviews-grid">
+      <div class="loading-spin" style="grid-column:1/-1"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SELLER ══════════════════════════════════════════════ -->
+<section id="seller">
+  <div class="section">
+    <div class="seller-grid">
+      <div>
+        <div class="label-tag reveal"><i class="bi bi-shop"></i> Become a Seller</div>
+        <h2 class="h-section reveal" style="margin-top:.75rem;margin-bottom:1rem">Grow your automotive<br/>business with AutoHub</h2>
+        <p class="text-muted reveal" style="line-height:1.7;max-width:440px">Join 2,400+ sellers reaching 120,000+ automotive enthusiasts across India. Zero setup fee. Start selling in minutes.</p>
+        <div class="seller-benefits">
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">🚀</div>
+            <h4>Instant Reach</h4>
+            <p>Access 120K+ active buyers from day one</p>
+          </div>
+          <div class="benefit-card reveal reveal-d1">
+            <div class="benefit-icon">📦</div>
+            <h4>Easy Fulfilment</h4>
+            <p>We handle packaging, shipping & returns</p>
+          </div>
+          <div class="benefit-card reveal reveal-d2">
+            <div class="benefit-icon">📊</div>
+            <h4>Real-time Analytics</h4>
+            <p>Track sales, views and revenue live</p>
+          </div>
+          <div class="benefit-card reveal reveal-d3">
+            <div class="benefit-icon">💰</div>
+            <h4>Fast Payouts</h4>
+            <p>Weekly settlements directly to your bank</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="seller-form-wrap reveal">
+          <h3>Apply to Sell</h3>
+          <p>Fill in your details and our team will get back to you within 48 hours.</p>
+          <form id="seller-form">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Business Name *</label><input class="form-control-ah" placeholder="Your Store Name" required/></div>
+              <div class="form-group"><label class="form-label">Your Name *</label><input class="form-control-ah" placeholder="Full Name" required/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control-ah" placeholder="email@business.com" required/></div>
+              <div class="form-group"><label class="form-label">Phone *</label><input class="form-control-ah" placeholder="+91 98765 43210" required/></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Product Category</label>
+              <select class="form-control-ah">
+                <option>Car Accessories</option><option>Bike Accessories</option>
+                <option>Riding Gear</option><option>Vehicle Care</option>
+                <option>Electronics</option><option>Travel Essentials</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tell us about your business</label>
+              <textarea class="form-control-ah" rows="3" placeholder="Products you sell, monthly turnover, years in business…"></textarea>
+            </div>
+            <button type="submit" class="btn-submit"><i class="bi bi-send-fill"></i> Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ANALYTICS PREVIEW ══════════════════════════════════ -->
+<section id="analytics">
+  <div class="analytics-inner">
+    <div class="label-tag analytics-label reveal"><i class="bi bi-bar-chart-fill"></i> Seller Dashboard</div>
+    <h2 class="analytics-title reveal">Powerful analytics at your fingertips</h2>
+    <p class="analytics-sub reveal">Real-time insights to help you make smarter business decisions and grow faster.</p>
+    <div class="analytics-stats reveal">
+      <div class="stat-card">
+        <div class="stat-card-icon">💰</div>
+        <div class="stat-card-val" data-target="847250" data-suf="">0</div>
+        <div class="stat-card-label">Total Revenue (₹)</div>
+        <div class="stat-card-change change-up"><i class="bi bi-arrow-up"></i> +18.4% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">📦</div>
+        <div class="stat-card-val" data-target="1284" data-suf="">0</div>
+        <div class="stat-card-label">Orders This Month</div>
+        <div class="stat-card-change change-up"><i class="bi bi-arrow-up"></i> +12.1%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">👁️</div>
+        <div class="stat-card-val" data-target="48920" data-suf="">0</div>
+        <div class="stat-card-label">Product Views</div>
+        <div class="stat-card-change change-up"><i class="bi bi-arrow-up"></i> +24.7%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">⭐</div>
+        <div class="stat-card-val">4.8</div>
+        <div class="stat-card-label">Average Rating</div>
+        <div class="stat-card-change change-up"><i class="bi bi-arrow-up"></i> +0.2 pts</div>
+      </div>
+    </div>
+    <div class="analytics-chart-wrap reveal">
+      <div class="chart-header">
+        <span class="chart-title">Monthly Revenue Overview</span>
+        <div id="chart-tab-wrap" class="chart-tabs">
+          <button class="chart-tab active">Revenue</button>
+          <button class="chart-tab">Orders</button>
+          <button class="chart-tab">Views</button>
+        </div>
+      </div>
+      <div id="bar-chart" class="bar-chart"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ═════════════════════════════════════════ -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="label-tag reveal" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3);margin:0 auto 1rem">📧 Newsletter</div>
+    <h2 class="reveal">Stay ahead of the curve</h2>
+    <p class="reveal">Get exclusive deals, new arrivals, and expert automotive tips delivered to your inbox.</p>
+    <form id="newsletter-form" class="newsletter-form reveal">
+      <input id="newsletter-email" type="email" placeholder="Enter your email address"/>
+      <button type="submit">Subscribe &amp; Get 10% Off</button>
+    </form>
+    <p class="reveal" style="margin-top:1rem;color:rgba(255,255,255,.45);font-size:.8rem">No spam, ever. Unsubscribe anytime. 28,000+ subscribers.</p>
+  </div>
+</section>
+
+<!-- ══ CONTACT ════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="section">
+    <div class="contact-grid">
+      <div>
+        <div class="label-tag reveal"><i class="bi bi-headset"></i> Get in Touch</div>
+        <h2 class="h-section reveal" style="margin-top:.75rem">We're here to help</h2>
+        <p class="text-muted reveal" style="line-height:1.7;margin-bottom:1.5rem">Have a question about a product, order, or partnership? Our team responds within 2 hours on business days.</p>
+        <div class="contact-items">
+          <a href="mailto:support@autohub.in" class="contact-item reveal">
+            <div class="contact-item-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div class="contact-item-text"><div class="contact-item-label">Email</div><div class="contact-item-val">support@autohub.in</div></div>
+            <i class="bi bi-arrow-right" style="color:var(--muted)"></i>
+          </a>
+          <div class="contact-item reveal reveal-d1">
+            <div class="contact-item-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="contact-item-text"><div class="contact-item-label">Phone</div><div class="contact-item-val">+91 98765 43210</div></div>
+          </div>
+          <div class="contact-item reveal reveal-d2">
+            <div class="contact-item-icon"><i class="bi bi-whatsapp"></i></div>
+            <div class="contact-item-text"><div class="contact-item-label">WhatsApp</div><div class="contact-item-val">Chat with us 9AM–9PM</div></div>
+          </div>
+          <div class="contact-item reveal reveal-d3">
+            <div class="contact-item-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div class="contact-item-text"><div class="contact-item-label">Office</div><div class="contact-item-val">Bangalore, Karnataka 560001</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card reveal">
+        <h3 style="font-family:var(--font-display);font-size:1.4rem;letter-spacing:.02em;margin-bottom:.5rem">Send a Message</h3>
+        <p style="color:var(--muted);font-size:.875rem;margin-bottom:1.5rem">We'll get back to you within 24 hours.</p>
+        <form id="contact-form">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Name *</label><input class="form-control-ah" placeholder="Your name" required/></div>
+            <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control-ah" placeholder="your@email.com" required/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Subject</label><input class="form-control-ah" placeholder="Order issue, product query…"/></div>
+          <div class="form-group"><label class="form-label">Message *</label><textarea class="form-control-ah" rows="4" placeholder="Describe your query in detail…" required></textarea></div>
+          <button type="submit" class="btn-submit"><i class="bi bi-send-fill"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">AUTO<span class="nav-brand-dot" style="width:10px;height:10px"></span>HUB</div>
+      <p class="footer-desc">India's premier automotive marketplace for accessories, gear, and vehicle care products. Trusted by 120,000+ enthusiasts.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
+        <a href="#" class="social-btn" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#categories">Car Accessories</a>
+      <a href="#categories">Bike Accessories</a>
+      <a href="#categories">Riding Gear</a>
+      <a href="#categories">Vehicle Care</a>
+      <a href="#categories">Electronics</a>
+      <a href="#deals">Flash Deals</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About AutoHub</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">Press Kit</a>
+      <a href="#">Partners</a>
+      <a href="#seller">Sell With Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#contact">Contact Us</a>
+      <a href="#">FAQ</a>
+      <a href="#">Track Order</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">Warranty</a>
+      <a href="#">Size Guide</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Shipping Policy</a>
+      <a href="#">Refund Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AutoHub Marketplace. All rights reserved. Made in India 🇮🇳</p>
+    <div class="footer-payments">
+      <span class="pay-badge">VISA</span>
+      <span class="pay-badge">MC</span>
+      <span class="pay-badge">UPI</span>
+      <span class="pay-badge">AMEX</span>
+      <span class="pay-badge">EMI</span>
+      <span class="pay-badge">COD</span>
+      <span class="pay-badge">PayTM</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ CART SIDEBAR ═══════════════════════════════════════ -->
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-sidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Shopping Cart</h3>
+    <button id="cart-close" class="cart-close"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div id="cart-body" class="cart-body">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <button class="btn-link" onclick="closeCart();scrollToCatalog()"><i class="bi bi-bag"></i> Start Shopping</button>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div id="cart-totals" class="cart-totals"></div>
+    <button id="btn-checkout" class="btn-checkout"><i class="bi bi-bag-check-fill"></i> Proceed to Checkout</button>
+    <button id="btn-continue-shopping" class="btn-continue">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ══ PRODUCT MODAL ══════════════════════════════════════ -->
+<div id="product-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Product Details</h3>
+      <button id="modal-close" class="modal-close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img-section">
+        <div id="modal-main-img" class="modal-main-img">📦</div>
+        <div class="modal-thumbs">
+          <div class="modal-thumb active">📦</div>
+          <div class="modal-thumb">🖼️</div>
+          <div class="modal-thumb">📐</div>
+          <div class="modal-thumb">🔍</div>
+        </div>
+      </div>
+      <div class="modal-info-section">
+        <div id="modal-category" class="modal-category"></div>
+        <div id="modal-name" class="modal-name"></div>
+        <div class="modal-rating">
+          <span id="modal-stars" class="stars"></span>
+          <span id="modal-rating-text" style="font-size:.8rem;color:var(--muted)"></span>
+        </div>
+        <div class="modal-price">
+          <span id="modal-price-current" class="price-current"></span>
+          <span id="modal-price-original" class="price-original"></span>
+          <span id="modal-price-save" class="price-save"></span>
+        </div>
+        <div class="modal-specs">
+          <h4>Specifications</h4>
+          <div id="modal-specs"></div>
+        </div>
+        <div class="modal-qty-row">
+          <label>Qty</label>
+          <div class="qty-control">
+            <button id="modal-qty-down" class="qty-btn"><i class="bi bi-dash"></i></button>
+            <span id="modal-qty" class="qty-val">1</span>
+            <button id="modal-qty-up" class="qty-btn"><i class="bi bi-plus"></i></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="modal-atc" class="modal-atc"><i class="bi bi-bag-plus-fill"></i> Add to Cart</button>
+          <button id="modal-wish" class="modal-wish">🤍 Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CHECKOUT MODAL ═════════════════════════════════════ -->
+<div id="checkout-modal" class="modal-overlay">
+  <div class="modal-box" style="max-width:900px">
+    <div class="modal-header">
+      <h3>Secure Checkout</h3>
+      <button id="checkout-close" class="modal-close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="checkout-grid">
+      <!-- Shipping form -->
+      <div class="checkout-left">
+        <div class="checkout-step-label"><i class="bi bi-geo-alt-fill"></i> Shipping Information</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name *</label><input id="ch-name" class="form-control-ah" placeholder="First Name" required/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-control-ah" placeholder="Last Name"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email *</label><input id="ch-email" type="email" class="form-control-ah" placeholder="your@email.com" required/></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-control-ah" placeholder="+91 98765 43210"/></div>
+        <div class="form-group"><label class="form-label">Address *</label><input id="ch-addr" class="form-control-ah" placeholder="House/Flat No., Street, Area" required/></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">City</label><input class="form-control-ah" placeholder="City"/></div>
+          <div class="form-group"><label class="form-label">PIN Code</label><input class="form-control-ah" placeholder="560001"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">State</label>
+          <select class="form-control-ah"><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Delhi</option><option>Kerala</option><option>Other</option></select>
+        </div>
+        <div class="checkout-step-label" style="margin-top:1.5rem"><i class="bi bi-credit-card-fill"></i> Payment Method</div>
+        <div class="pay-option selected"><input type="radio" name="pay" checked> <span style="font-size:1.2rem">💳</span> Credit / Debit Card</div>
+        <div class="pay-option"><input type="radio" name="pay"> <span style="font-size:1.2rem">📱</span> UPI (GPay, PhonePe, Paytm)</div>
+        <div class="pay-option"><input type="radio" name="pay"> <span style="font-size:1.2rem">🏦</span> Net Banking</div>
+        <div class="pay-option"><input type="radio" name="pay"> <span style="font-size:1.2rem">💵</span> Cash on Delivery</div>
+        <button id="btn-place-order" class="btn-submit" style="margin-top:1.25rem"><i class="bi bi-lock-fill"></i> Place Order Securely</button>
+      </div>
+      <!-- Order summary -->
+      <div class="checkout-right">
+        <h4>Order Summary</h4>
+        <div id="checkout-order-items"></div>
+        <div style="margin-top:1rem;padding:1rem;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1rem">
+            <span>Total</span>
+            <span id="checkout-total" style="font-family:var(--font-display);font-size:1.25rem;color:var(--blue)"></span>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding:1rem;background:var(--success-bg);border-radius:var(--r-lg);border:1px solid #bbf7d0">
+          <p style="font-size:.8125rem;color:var(--success);font-weight:600"><i class="bi bi-shield-check-fill"></i> Secured by SSL 256-bit encryption</p>
+          <p style="font-size:.78rem;color:var(--success);margin-top:.25rem">Your payment info is never stored on our servers</p>
+        </div>
+        <div style="margin-top:1rem">
+          <p style="font-size:.8rem;font-weight:600;color:var(--ink2);margin-bottom:.5rem">We Accept</p>
+          <div class="footer-payments" style="flex-wrap:wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WISHLIST MODAL ══════════════════════════════════════ -->
+<div id="wishlist-modal" class="modal-overlay">
+  <div class="modal-box" style="max-width:1000px">
+    <div class="modal-header">
+      <h3>My Wishlist ❤️</h3>
+      <button id="wishlist-close" class="modal-close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="wishlist-grid" class="wishlist-grid" style="overflow-y:auto;max-height:70vh">
+      <div class="empty-state" style="grid-column:1/-1"><i class="bi bi-heart"></i><p>No saved items yet</p></div>
+    </div>
+  </div>
+</div>
+
+</body>
+<script src="app.js"></script>
+</html>
